@@ -17,8 +17,7 @@ export default function App() {
       <header className="header">
         <h1>React Vite — Pie & Bar Charts</h1>
       </header>
-
-      {/* Side-by-side responsive charts */}
+      
       <section className="charts-row">
         <div className="chart-wrapper">
           <PieCard data={data} />

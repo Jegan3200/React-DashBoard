@@ -6,44 +6,28 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   Cell,
+  Legend,
 } from "recharts";
 
-export default function BarCard({
-  data = [],
-  colors = [],
-  title = "Weekly Sales Report",
-}) {
-  return (
-    <div className="bg-white rounded-2xl shadow-md p-4">
-      <h2 className="text-lg font-semibold mb-2">{title}</h2>
+const COLORS = ["#4E79A7", "#E15759", "#600b8aff", "#F28E2B", "#ce4ca9ff"];
 
-      <div style={{ width: "100%", height: 320 }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{ top: 20, right: 20, left: 0, bottom: 20 }}
-          >
+export default function BarCard({ data }) {
+  return (
+    <div className="card">
+      <h3 className="card-title">Bar Chart</h3>
+      <div>
+        <ResponsiveContainer width="100%" aspect={1.5}>
+          <BarChart data={data} margin={{ top: 12, right: 12, left: 0, bottom: 6 }}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="category" />
             <YAxis />
             <Tooltip />
-            <Legend />
-            <Bar
-              dataKey="value"
-              name="Value"
-              isAnimationActive={true}
-              animationBegin={200}
-              animationDuration={1200}
-              animationEasing="ease-out"
-            >
-              {data.map((entry, index) => (
-                <Cell
-                  key={`barcell-${index}`}
-                  fill={colors[index % colors.length]}
-                />
+            <Legend verticalAlign="bottom" height={36} />
+            <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+              {data.map((entry, idx) => (
+                <Cell key={entry.id ?? idx} fill={COLORS[idx % COLORS.length]} />
               ))}
             </Bar>
           </BarChart>

@@ -1,44 +1,41 @@
+/** @format */
+
 import React from "react";
 import {
   PieChart,
   Pie,
-  Cell,
   Tooltip,
   Legend,
+  Cell,
   ResponsiveContainer,
 } from "recharts";
 
-export default function PieCard({
-  data = [],
-  colors = [],
-  title = "Weekly Sales Report",
-}) {
-  return (
-    <div className="bg-white rounded-2xl shadow-md p-4">
-      <h2 className="text-lg font-semibold mb-2">{title}</h2>
+const COLORS = ["#4E79A7", "#E15759", "#600b8aff", "#F28E2B", "#ce4ca9ff"];
 
-      <div style={{ width: "100%", height: 320 }}>
-        <ResponsiveContainer>
+export default function PieCard({ data }) {
+  return (
+    <div className="card">
+      <h3 className="card-title">Pie Chart</h3>
+      <div>
+        <ResponsiveContainer width="100%" aspect={1.5}>
           <PieChart>
             <Pie
               data={data}
               dataKey="value"
               nameKey="category"
-              cx="50%"
-              cy="50%"
+              innerRadius={30}
               outerRadius={100}
               label
-              labelLine={true}
+              paddingAngle={3}
             >
-              {data.map((entry, index) => (
+              {data.map((entry, idx) => (
                 <Cell
-                  key={`cell-${index}`}
-                  fill={colors[index % colors.length]}
+                  key={entry.id ?? idx}
+                  fill={COLORS[idx % COLORS.length]}
                 />
               ))}
             </Pie>
-
-            <Tooltip />
+            <Tooltip formatter={(v) => v} />
             <Legend verticalAlign="bottom" height={36} />
           </PieChart>
         </ResponsiveContainer>

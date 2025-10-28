@@ -1,21 +1,33 @@
-import React from "react";
-import PieCard from "./Components/PieCard";
-import BarCard from "./Components/BarCard";
-import { sampleData, COLORS } from "./Data/sampleData";
+/** @format */
+
+import { useEffect, useState } from "react";
+import PieCard from "./components/pieCard";
+
+import BarCard from "./components/barCard";
+import SampleData from "./Data/SampleData.js";
 
 export default function App() {
-  return (
-    <div className="min-h-screen bg-gray-50 p-6 font-sans">
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-6">
-          <h1 className="text-2xl font-bold mb-1">Report - Page</h1>
-        </header>
+  const [data, setData] = useState([]);
 
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <BarCard data={sampleData} colors={COLORS} />
-          <PieCard data={sampleData} colors={COLORS} />
-        </section>
-      </div>
+  useEffect(() => {
+    setData(SampleData);
+  }, []);
+
+  return (
+    <div className="page">
+      <header className="header">
+        <h2>React Vite charts</h2>
+      </header>
+
+      <section className="charts-row">
+        <div className="chart-wrapper">
+          <PieCard data={data} />
+        </div>
+
+        <div className="chart-wrapper">
+          <BarCard data={data} />
+        </div>
+      </section>
     </div>
   );
 }
